@@ -1,0 +1,172 @@
+/* =========================================================================
+   THEME TOKENS
+   Dark Mode:  Dark Red & Black (obsidian black + deep crimson accents)
+   Light Mode: Off-White & Blue (editorial warm off-white + cobalt blue)
+   ========================================================================= */
+
+:root,
+[data-theme='dark'] {
+  --bg: #080506;
+  --bg-rgb: 8, 5, 6;
+  --bg-elevated: #11080a;
+  --bg-card: #13090c;
+  --bg-card-hover: #1b0c10;
+  --bg-glass: rgba(12, 6, 8, 0.78);
+  --bg-chip: rgba(200, 30, 45, 0.12);
+
+  --accent: #c81e2d;
+  --accent-bright: #f03e4d;
+  --accent-deep: #7f111c;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(200, 30, 45, 0.14);
+  --accent-glow: rgba(240, 62, 77, 0.38);
+
+  --text: #f5edef;
+  --text-secondary: #cbb5b9;
+  --text-muted: #93767c;
+
+  --border: rgba(220, 48, 64, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(240, 62, 77, 0.48);
+
+  --grid-line: rgba(220, 38, 52, 0.065);
+  --hero-spotlight: radial-gradient(
+    ellipse 62% 52% at 86% 12%,
+    rgba(200, 30, 45, 0.26) 0%,
+    rgba(127, 17, 28, 0.12) 40%,
+    transparent 74%
+  );
+  --bulb-beam: radial-gradient(
+    circle at 50% 0%,
+    rgba(240, 62, 77, 0.32) 0%,
+    rgba(153, 27, 27, 0.12) 38%,
+    transparent 72%
+  );
+  --shadow-card: 0 18px 48px -22px rgba(0, 0, 0, 0.82);
+  --shadow-accent: 0 10px 30px -10px rgba(200, 30, 45, 0.55);
+  --noise-opacity: 0.04;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f6f4ef;
+  --bg-rgb: 246, 244, 239;
+  --bg-elevated: #ece9e1;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f7faff;
+  --bg-glass: rgba(246, 244, 239, 0.82);
+  --bg-chip: rgba(29, 78, 216, 0.08);
+
+  --accent: #1d4ed8;
+  --accent-bright: #2563eb;
+  --accent-deep: #1e3a8a;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --accent-glow: rgba(37, 99, 235, 0.26);
+
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --border: rgba(30, 58, 138, 0.15);
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-strong: rgba(29, 78, 216, 0.42);
+
+  --grid-line: rgba(29, 78, 216, 0.055);
+  --hero-spotlight: radial-gradient(
+    ellipse 64% 56% at 86% 12%,
+    rgba(37, 99, 235, 0.16) 0%,
+    rgba(147, 197, 253, 0.14) 38%,
+    transparent 74%
+  );
+  --bulb-beam: radial-gradient(
+    circle at 50% 0%,
+    rgba(59, 130, 246, 0.28) 0%,
+    rgba(191, 219, 254, 0.18) 40%,
+    transparent 72%
+  );
+  --shadow-card: 0 18px 44px -24px rgba(15, 23, 42, 0.18);
+  --shadow-accent: 0 12px 28px -10px rgba(29, 78, 216, 0.34);
+  --noise-opacity: 0.025;
+  color-scheme: light;
+}
+
+/* View Transition API circular wave expansion from the light bulb */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.font-serif-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
