@@ -1,5 +1,5 @@
 export const PROFILE = {
-  brand: 'ayush.systems',
+  brand: 'Ayush-Dubey',
   name: 'Ayush Dubey',
   firstName: 'Ayush',
   lastName: 'Dubey',
